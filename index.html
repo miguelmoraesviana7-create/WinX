@@ -27,7 +27,7 @@ body.modal-open{overflow:hidden}
 button{font:inherit;color:inherit}
 button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 h1,h2,h3,p{margin-top:0}
-.app{width:min(100%,560px);margin:auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(120px + env(safe-area-inset-bottom,0px))}
+.app{width:min(100%,560px);margin:auto;padding:calc(env(safe-area-inset-top,0px) + 28px) 14px calc(120px + env(safe-area-inset-bottom,0px))}
 .top{display:flex;align-items:center;gap:6px;padding:12px 11px;border-radius:22px;color:#fff;background:linear-gradient(120deg,#023a6b,#0567ad);box-shadow:0 12px 28px #02508f40}
 .brand-logo{width:40px;height:40px;padding:4px;flex:none;border-radius:13px;background:#fff;object-fit:contain}
 .brand-name{flex:1;min-width:0}
@@ -527,9 +527,11 @@ body:not(.intro-done) #home .fx-hero,body:not(.intro-done) #home .sec-title,body
 .ln-note{margin:12px 6px 0;font-size:12px;line-height:1.55;text-align:center;color:var(--muted)}
 
 /* ===== TELA DE INJEÇÃO (estilo saborfantasensi) ===== */
-.inj-overlay{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;background:rgba(3,8,14,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.inj-overlay{position:fixed!important;inset:0!important;z-index:99999;display:none;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom));box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 50% 38%,#07385dcc 0%,#030a13f2 68%);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);isolation:isolate}
 .inj-overlay.open{display:flex;animation:mfade .22s ease both}
-.inj-box{position:relative;width:min(93%,390px);padding:28px 22px 24px;border-radius:28px;border:1.5px solid #1a4a72;background:linear-gradient(175deg,#0d1824 0%,#071120 100%);box-shadow:0 0 60px #00ccff22,0 24px 60px #000c;color:#fff;font-family:Roboto,Arial,sans-serif;text-align:center}
+.inj-box{position:relative;flex:0 0 auto;width:min(92vw,390px);max-height:calc(100dvh - 36px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;margin:auto;padding:30px 22px 25px;border-radius:30px;border:1px solid #36cfff88;background:linear-gradient(155deg,#10283c 0%,#081522 58%,#050d17 100%);box-shadow:0 0 0 1px #00ccff18,0 0 55px #00bfff30,0 28px 75px #000e;color:#fff;font-family:Roboto,Arial,sans-serif;text-align:center;scrollbar-width:none}
+.inj-box::-webkit-scrollbar{display:none}
+.inj-box:before{content:"";position:absolute;inset:0 18% auto;height:1px;background:linear-gradient(90deg,transparent,#8beaff,transparent);pointer-events:none}
 .inj-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1.5px solid #1d3f5c;background:#0b1622;color:#9fb3c6;font-size:19px;font-weight:700;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.18s}
 .inj-x:hover{background:#1a3a55;color:#fff}
 .inj-ico-wrap{width:80px;height:80px;margin:0 auto 16px;border-radius:22px;background:#fff;border:1px solid #1a4a72;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #00ccff44,0 12px 28px #00ccff44;animation:acFloat 3.6s ease-in-out infinite}
@@ -554,11 +556,10 @@ body:not(.intro-done) #home .fx-hero,body:not(.intro-done) #home .sec-title,body
 .inj-open-btn{margin-top:18px;width:100%;padding:16px;border:0;border-radius:18px;background:linear-gradient(135deg,#00ccff,#0074c2);color:#031d36;font:900 16px Roboto,Arial,sans-serif;cursor:pointer;box-shadow:0 10px 28px #00ccff44;letter-spacing:.5px;transition:transform .15s}
 .inj-open-btn:active{transform:scale(.98)}
 
-/* Ajuste de espaçamento superior: desce o cabeçalho e todo o conteúdo
-   das páginas sem alterar a navegação fixa inferior ou os componentes. */
-.app{
-  padding-top:calc(env(safe-area-inset-top,0px) + 44px);
-}
+/* Correção de rolagem: preservar menu fixo e diálogos na viewport. */
+html{scroll-behavior:auto;overscroll-behavior-y:contain}
+body{transform:none!important;perspective:none!important;will-change:auto!important}
+.bottom-nav{position:fixed!important;z-index:100!important;transform:translateX(-50%)!important;will-change:auto}
 </style>
 <style>
 .app-list{display:flex;flex-direction:column;gap:24px;margin-top:8px}
@@ -572,6 +573,9 @@ body:not(.intro-done) #home .fx-hero,body:not(.intro-done) #home .sec-title,body
 @keyframes slotPulse{0%{box-shadow:0 0 0 0 #6fe4ffaa}100%{box-shadow:0 0 0 8px #6fe4ff00}}
 @media(prefers-reduced-motion:reduce){.app-slot .rk-copy em:before{animation:none}}
 </style>
+
+
+
 
 </head>
 <body>
@@ -1129,7 +1133,7 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
     document.documentElement.dataset.bonecoLento="1";
    }else{
     root.style.removeProperty("--boneco-lento");
-    root.style.removeProperty("touch-action");
+    
     root.style.removeProperty("scroll-behavior");
     delete document.documentElement.dataset.bonecoLento;
     if(window._bonecoListener){
@@ -1151,7 +1155,7 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
    if(sens){
     /* pointer precision mode */
     root.style.setProperty("--wt-sens","1");
-    document.documentElement.style.touchAction="manipulation";
+    /* Não alterar touch-action global. */
    }else{
     root.style.removeProperty("--wt-sens");
    }
@@ -1282,10 +1286,7 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
    if(fpsVal){
     root.style.setProperty("--fps-target",fpsVal);
     /* GPU layer promotion - força composição em camada própria */
-    document.body.style.willChange="transform";
-    document.body.style.transform="translateZ(0)";
-    document.body.style.backfaceVisibility="hidden";
-    document.body.style.perspective="1000px";
+    /* Não transformar o body: elementos fixed devem permanecer presos à viewport. */
     /* force hardware acceleration em elementos críticos */
     document.querySelectorAll(".switch,.apply,.menu-card,.ln-game").forEach(el=>{
       el.style.willChange="transform";
@@ -1303,15 +1304,11 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
     };
     _fpsRaf=requestAnimationFrame(_fpsLoop);
     window._fpsKeepRaf=_fpsRaf;
-    /* CSS content-visibility para reduzir custo de layout */
-    try{root.style.setProperty("content-visibility","auto")}catch{}
+    /* Não aplicar content-visibility ao documento: evita saltos de rolagem. */
    }else{
     root.style.removeProperty("--fps-target");
     if(window._fpsKeepRaf){cancelAnimationFrame(window._fpsKeepRaf);window._fpsKeepRaf=null}
-    document.body.style.willChange="";
-    document.body.style.transform="";
-    document.body.style.backfaceVisibility="";
-    document.body.style.perspective="";
+    /* Body sem transform para preservar menu fixo e overlays. */
    }
   }catch(e){}
  }
@@ -1416,7 +1413,7 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
     root.style.setProperty("--prec-on","1");
     root.dataset.precOn="1";
     /* touch-action pan-x pan-y = remove dead zone de swipe, processa cada toque individualmente */
-    root.style.setProperty("touch-action","pan-x pan-y");
+    /* Preserva o gesto de rolagem nativo. */
     /* elimina highlight de toque que adiciona latência visual */
     document.body.style.setProperty("-webkit-tap-highlight-color","transparent");
     /* subpixel rendering para renderização mais precisa */
@@ -1437,7 +1434,7 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
    }else{
     root.style.removeProperty("--prec-on");
     delete root.dataset.precOn;
-    root.style.removeProperty("touch-action");
+    
     root.style.removeProperty("--pointer-fine");
     document.body.style.removeProperty("-webkit-font-smoothing");
     document.body.style.removeProperty("text-rendering");
@@ -1458,19 +1455,19 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
     if(!window._lagListener){
      window._lagListener=e=>{
       /* Captura imediata do pointer — elimina delay de dispatch */
-      try{if(e.target&&e.target.setPointerCapture&&e.pointerId!=null)e.target.setPointerCapture(e.pointerId)}catch(x){}
+      /* Não capturar o ponteiro: mantém o scroll nativo do navegador. */
      };
      document.addEventListener("pointerdown",window._lagListener,{capture:true,passive:false});
     }
     /* remove listener de scroll passivo para diminuir latência de toque */
-    document.documentElement.style.touchAction="manipulation";
-    document.documentElement.style.userSelect="none";
-    document.documentElement.style.webkitUserSelect="none";
+    /* Não alterar touch-action global. */
+    
+    
    }else{
     document.documentElement.style.removeProperty("--lag-off");
-    document.documentElement.style.touchAction="";
-    document.documentElement.style.userSelect="";
-    document.documentElement.style.webkitUserSelect="";
+    
+    
+    
     if(window._lagListener){
      document.removeEventListener("pointerdown",window._lagListener,{capture:true,passive:false});
      window._lagListener=null;
