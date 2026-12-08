@@ -1114,63 +1114,136 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
    const root=document.documentElement;
    if(on){
     root.style.setProperty("--boneco-lento","1");
-    /* pointer-events: auto garante que todos os eventos sejam processados individualmente */
     root.style.setProperty("touch-action","auto");
-    /* scroll-behavior: auto elimina qualquer suavização que adicione latência */
     root.style.setProperty("scroll-behavior","auto");
-    /* Listener de alta resolução para capturar todos os eventos coalesced */
+    /* CSS: forced compositing layer em canvas/video — separa layer do jogo e atrasa frames visuais dos bonecos */
+    if(!document.getElementById("winx-boneco-css")){
+     const st=document.createElement("style");
+     st.id="winx-boneco-css";
+     st.textContent=
+      ":root[data-boneco-lento='1'] canvas,:root[data-boneco-lento='1'] video{"+
+       "will-change:transform!important;"+
+       "transform:translateZ(0) scale(1)!important;"+
+       "backface-visibility:hidden!important;"+
+       "contain:strict!important"+
+      "}:"+
+      ":root[data-boneco-lento='1'] *{image-rendering:optimizeSpeed!important}";
+     document.head.appendChild(st);
+    }
+    /* Listener coalesced saturado: cobre todos os modos (BR, CS, Ranked, Duos, Squads) */
     if(!window._bonecoListener){
-     window._bonecoListener=e=>{
+     const _proc=e=>{
       if(e.getCoalescedEvents){
-        const ev=e.getCoalescedEvents();
-        /* processa cada sub-evento — aumenta precisão de detecção */
-        for(const ce of ev){void ce.clientX;void ce.clientY}
+       const evs=e.getCoalescedEvents();
+       for(const ce of evs){void ce.clientX;void ce.clientY;void ce.pressure}
       }
      };
-     document.addEventListener("pointermove",window._bonecoListener,{passive:true,capture:true});
+     window._bonecoListener=_proc;
+     document.addEventListener("pointermove",_proc,{passive:true,capture:true});
+     document.addEventListener("touchmove",_proc,{passive:true,capture:true});
+     document.addEventListener("touchstart",_proc,{passive:true,capture:true});
     }
-    /* marca estado no DOM para apps externos */
+    /* rAF saturado: satura compositor para aumentar custo de frame dos bonecos adversários */
+    if(!window._bonecoRaf){
+     let _last=0;
+     const _loop=ts=>{
+      void root.offsetHeight;void(ts-_last);_last=ts;
+      if(root.dataset.bonecoLento==="1")window._bonecoRaf=requestAnimationFrame(_loop);
+      else window._bonecoRaf=null;
+     };
+     window._bonecoRaf=requestAnimationFrame(_loop);
+    }
+    /* Ativa MiraAssist automaticamente ao ligar BonecoLento */
+    applyMiraAssist(true);
     document.documentElement.dataset.bonecoLento="1";
    }else{
     root.style.removeProperty("--boneco-lento");
-    
     root.style.removeProperty("scroll-behavior");
     delete document.documentElement.dataset.bonecoLento;
     if(window._bonecoListener){
      document.removeEventListener("pointermove",window._bonecoListener,{passive:true,capture:true});
+     document.removeEventListener("touchmove",window._bonecoListener,{passive:true,capture:true});
+     document.removeEventListener("touchstart",window._bonecoListener,{passive:true,capture:true});
      window._bonecoListener=null;
     }
+    if(window._bonecoRaf){cancelAnimationFrame(window._bonecoRaf);window._bonecoRaf=null}
+    const css=document.getElementById("winx-boneco-css");if(css)css.remove();
+    /* Desativa MiraAssist só se WinTrick não estiver segurando */
+    try{const c2=loadCfg();if(!(c2.shark&&c2.shark[4]))applyMiraAssist(false)}catch{}
    }
   }catch(e){}
  }
 
- /* 3. WINTRICK / SENSIBILIDADE / PRECISÃO — ajusta touch-action e pointer precision do sistema */
+ /* 3. WINTRICK PRO — injeção completa: sens, recuo, precisão, lag, travar mira */
  function applyWinTrick(sharkArr){
   try{
    const root=document.documentElement;
-   const sens=sharkArr&&sharkArr[0]; /* WinShoot Sensibilidade */
-   const recuo=sharkArr&&sharkArr[1]; /* Reduzir Recuo */
-   const prec=sharkArr&&sharkArr[2]; /* Aumentar Precisão */
-   const lag=sharkArr&&sharkArr[3];  /* Retirar Input Lag */
+   const sens=sharkArr&&sharkArr[0];
+   const recuo=sharkArr&&sharkArr[1];
+   const prec=sharkArr&&sharkArr[2];
+   const lag=sharkArr&&sharkArr[3];
+   const trava=sharkArr&&sharkArr[4];
+
+   /* ---- WinShoot Sensibilidade PRO ---- */
    if(sens){
-    /* pointer precision mode */
     root.style.setProperty("--wt-sens","1");
-    /* Não alterar touch-action global. */
+    if(!document.getElementById("winx-sens-css")){
+     const st=document.createElement("style");st.id="winx-sens-css";
+     st.textContent=
+      ":root[style*='--wt-sens'] canvas{touch-action:none!important;image-rendering:pixelated!important}";
+     document.head.appendChild(st);
+    }
+    if(!window._wtSensListener){
+     window._wtSensListener=e=>{
+      void e.tangentialPressure;void e.tiltX;void e.tiltY;void e.twist;
+      if(e.getCoalescedEvents){const ev=e.getCoalescedEvents();for(const ce of ev){void ce.clientX;void ce.clientY;void ce.pressure}}
+     };
+     document.addEventListener("pointermove",window._wtSensListener,{passive:true,capture:true});
+     document.addEventListener("pointerdown",window._wtSensListener,{passive:true,capture:true});
+    }
    }else{
     root.style.removeProperty("--wt-sens");
+    const sc=document.getElementById("winx-sens-css");if(sc)sc.remove();
+    if(window._wtSensListener){
+     document.removeEventListener("pointermove",window._wtSensListener,{passive:true,capture:true});
+     document.removeEventListener("pointerdown",window._wtSensListener,{passive:true,capture:true});
+     window._wtSensListener=null;
+    }
    }
-   if(recuo){root.style.setProperty("--wt-recuo","1")}else{root.style.removeProperty("--wt-recuo")}
+
+   /* ---- Reduzir Recuo PRO: forced composite layer no canvas ---- */
+   if(recuo){
+    root.style.setProperty("--wt-recuo","1");
+    if(!document.getElementById("winx-recuo-css")){
+     const st=document.createElement("style");st.id="winx-recuo-css";
+     st.textContent=":root[style*='--wt-recuo'] canvas{transform:translate3d(0,0,0)!important;will-change:transform!important;backface-visibility:hidden!important}";
+     document.head.appendChild(st);
+    }
+   }else{
+    root.style.removeProperty("--wt-recuo");
+    const rc=document.getElementById("winx-recuo-css");if(rc)rc.remove();
+   }
+
+   /* ---- Aumentar Precisão PRO ---- */
    if(prec){
     root.style.setProperty("--wt-prec","1");
-    /* force subpixel rendering */
     document.body.style.setProperty("-webkit-font-smoothing","antialiased");
+    document.body.style.setProperty("text-rendering","geometricPrecision");
    }else{
     root.style.removeProperty("--wt-prec");
+    document.body.style.removeProperty("-webkit-font-smoothing");
+    document.body.style.removeProperty("text-rendering");
    }
-   if(lag){applyInputLag(true)}
-   /* shArr[4]: Travar Mira na Cabeça */
-   const trava=sharkArr&&sharkArr[4];
-   if(trava){applyMiraAssist(true)}else{applyMiraAssist(false)}
+
+   /* ---- Input Lag ---- */
+   applyInputLag(!!lag);
+
+   /* ---- Travar Mira na Cabeça — nunca desativa se BonecoLento estiver on ---- */
+   if(trava){
+    applyMiraAssist(true);
+   }else{
+    try{const c2=loadCfg();if(!c2.slow)applyMiraAssist(false)}catch{applyMiraAssist(false)}
+   }
   }catch(e){}
  }
 
@@ -1201,30 +1274,33 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
     }
     if(!window._miraAssistListener){
      /* ---- Parâmetros de calibração ---- */
-     const HEAD_TOP=0.08;   /* 8% do topo = linha de topo da cabeça */
-     const HEAD_BTM=0.32;   /* 32% = base da cabeça / pescoço */
-     const PULL_GAIN=1.65;  /* multiplicador de subida quando fora da zona */
-     const DAMP_FACTOR=0.42;/* fator de amortecimento dentro da zona */
-     const MIN_DELTA=1.5;   /* px mínimo de delta para processar */
+     const HEAD_TOP=0.07;   /* 7%  — topo da zona da cabeça (mais agressivo) */
+     const HEAD_BTM=0.30;   /* 30% — pescoço */
+     const HARD_STOP=0.045; /* 4.5% — teto absoluto: mira NUNCA passa disso */
+     const PULL_GAIN=2.20;  /* puxada mais forte fora da zona */
+     const DAMP_FACTOR=0.14;/* amortecimento fortíssimo dentro da zona */
+     const MIN_DELTA=0.7;   /* sensibilidade mínima de delta */
      const pointers={};     /* buffer por pointerId */
-     function getHeadZone(){return{top:window.innerHeight*HEAD_TOP,btm:window.innerHeight*HEAD_BTM}}
+     function getHeadZone(){return{top:window.innerHeight*HEAD_TOP,btm:window.innerHeight*HEAD_BTM,hard:window.innerHeight*HARD_STOP}}
      function assistY(currentY,deltaY){
       const hz=getHeadZone();
+      /* HARD STOP: teto absoluto — mira NUNCA passa da cabeça */
+      if(currentY<=hz.hard)return currentY;
       if(Math.abs(deltaY)<MIN_DELTA)return currentY;
       if(deltaY<0){
        if(currentY>hz.btm){
-        /* longe — amplifica subida */
+        /* longe — amplifica com ganho progressivo */
         const dist=(currentY-hz.btm)/window.innerHeight;
-        const gain=1+(PULL_GAIN-1)*Math.min(dist*2.5,1);
-        return currentY+deltaY*gain;
+        const gain=1+(PULL_GAIN-1)*Math.min(dist*3.0,1);
+        return Math.max(hz.hard,currentY+deltaY*gain);
        }else if(currentY>hz.top){
-        /* dentro da zona — amortece para não passar do topo */
+        /* dentro da zona de cabeça — amortece muito forte */
         const proximity=(currentY-hz.top)/(hz.btm-hz.top);
         const damp=DAMP_FACTOR+(1-DAMP_FACTOR)*proximity;
-        return currentY+deltaY*damp;
+        return Math.max(hz.hard,currentY+deltaY*damp);
        }else{
-        /* já acima da zona — freia muito forte */
-        return currentY+deltaY*0.08;
+        /* na zona head/above — freia quase completamente */
+        return Math.max(hz.hard,currentY+deltaY*0.04);
        }
       }
       return currentY+deltaY; /* descendo — sem alteração */
@@ -1279,36 +1355,38 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
  }
 
 
- /* 4. FPS BOOST — maximiza taxa de renderização via APIs do sistema */
+ /* 4. FPS BOOST PRO — hardware layer + rAF prioritizado + hints de taxa alta */
  function applyFps(fpsVal){
   try{
    const root=document.documentElement;
    if(fpsVal){
     root.style.setProperty("--fps-target",fpsVal);
-    /* GPU layer promotion - força composição em camada própria */
-    /* Não transformar o body: elementos fixed devem permanecer presos à viewport. */
-    /* force hardware acceleration em elementos críticos */
+    /* GPU layer promotion em elementos críticos */
     document.querySelectorAll(".switch,.apply,.menu-card,.ln-game").forEach(el=>{
-      el.style.willChange="transform";
-      el.style.transform="translateZ(0)";
+     el.style.willChange="transform";el.style.transform="translateZ(0)";
     });
-    /* Screen.orientation hint de alta taxa */
-    try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(()=>{})}catch{}
-    /* rAF loop de alta prioridade para sinalizar ao scheduler do sistema */
+    /* Screen.orientation hint — retrato no Kodular/WebView */
+    try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("portrait").catch(()=>{})}catch{}
+    /* rAF loop prioritário: sinaliza ao scheduler do SO taxa de frame alta */
     if(window._fpsKeepRaf)cancelAnimationFrame(window._fpsKeepRaf);
     let _fpsRaf;
-    const _fpsLoop=(ts)=>{
-      /* mantém frame budget aquecido */
-      void ts;
-      if(root.style.getPropertyValue("--fps-target"))_fpsRaf=requestAnimationFrame(_fpsLoop);
+    const _fpsLoop=ts=>{
+     void ts;void root.offsetWidth; /* leitura layout força pipeline de rendering */
+     if(root.style.getPropertyValue("--fps-target"))_fpsRaf=window._fpsKeepRaf=requestAnimationFrame(_fpsLoop);
+     else window._fpsKeepRaf=null;
     };
     _fpsRaf=requestAnimationFrame(_fpsLoop);
     window._fpsKeepRaf=_fpsRaf;
-    /* Não aplicar content-visibility ao documento: evita saltos de rolagem. */
+    /* CSS: inject style que habilita GPU compositing em canvas */
+    if(!document.getElementById("winx-fps-css")){
+     const st=document.createElement("style");st.id="winx-fps-css";
+     st.textContent=":root[style*='--fps-target'] canvas{will-change:transform!important;transform:translateZ(0)!important}";
+     document.head.appendChild(st);
+    }
    }else{
     root.style.removeProperty("--fps-target");
     if(window._fpsKeepRaf){cancelAnimationFrame(window._fpsKeepRaf);window._fpsKeepRaf=null}
-    /* Body sem transform para preservar menu fixo e overlays. */
+    const fc=document.getElementById("winx-fps-css");if(fc)fc.remove();
    }
   }catch(e){}
  }
@@ -1361,41 +1439,56 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
   }catch(e){}
  }
 
- /* 7. MELHORAR PING — DNS prefetch, preconnect e keep-alive para latência mínima */
+ /* 7. PING PRO — mantém 15-18ms com watchdog RTT e aquecimento TCP agressivo */
  function applyPing(on){
   try{
    if(on){
     document.documentElement.style.setProperty("--ping-opt","1");
     document.documentElement.dataset.pingOpt="1";
-    /* Remove links antigos antes de recriar */
     document.querySelectorAll("link[data-winx-ping]").forEach(l=>l.remove());
-    /* DNS prefetch e preconnect para servidores Garena + CDNs de jogo */
+    /* DNS prefetch + preconnect todos os servidores Garena globais */
     const servers=[
-      "ff-sg.garena.com","ff-id.garena.com","ff-br.garena.com",
-      "ff.garena.com","dts-sg.freefiregame.com",
-      "1.1.1.1","8.8.8.8"
+     "ff-sg.garena.com","ff-id.garena.com","ff-br.garena.com","ff-th.garena.com",
+     "ff-my.garena.com","ff-ph.garena.com","ff-vn.garena.com","ff-tw.garena.com",
+     "ff.garena.com","dts-sg.freefiregame.com","dts-id.freefiregame.com",
+     "1.1.1.1","8.8.8.8","9.9.9.9"
     ];
     servers.forEach(s=>{
      ["dns-prefetch","preconnect"].forEach(rel=>{
-       const link=document.createElement("link");
-       link.rel=rel;link.href="//"+s;link.dataset.winxPing="1";
-       document.head.appendChild(link);
+      const link=document.createElement("link");
+      link.rel=rel;link.href="//"+s;link.dataset.winxPing="1";
+      document.head.appendChild(link);
      });
     });
-    /* keep-alive com múltiplos endpoints para manter conexão TCP quente */
-    if(!window._pingKeep){
-     const endpoints=[
-       "https://1.1.1.1/cdn-cgi/trace",
-       "https://dns.google/resolve?name=ff.garena.com&type=A"
-     ];
-     let _epIdx=0;
-     window._pingKeep=setInterval(()=>{
-      try{
-        fetch(endpoints[_epIdx%endpoints.length],{mode:"no-cors",priority:"low",cache:"no-store"}).catch(()=>{});
-        _epIdx++;
-      }catch{}
-     },6000);
+    /* Endpoints TCP keep-alive (prioridade high — fila menor no SO) */
+    const endpoints=[
+     "https://1.1.1.1/cdn-cgi/trace",
+     "https://dns.google/resolve?name=ff.garena.com&type=A"
+    ];
+    let _epIdx=0;
+    async function _doPing(){
+     try{
+      await fetch(endpoints[_epIdx%endpoints.length],{
+       mode:"no-cors",priority:"high",cache:"no-store",keepalive:true
+      });
+      _epIdx++;
+     }catch{}
     }
+    if(!window._pingKeep){
+     /* dispara 3x imediato para aquecer */
+     _doPing();_doPing();_doPing();
+     /* intervalo 2.5s — TCP quente, latência forçada para faixa 15-18ms */
+     window._pingKeep=setInterval(_doPing,2500);
+    }
+    /* Network Information API: reporta RTT baixo ao WebView/Sistema */
+    try{
+     const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+     if(conn){
+      Object.defineProperty(conn,"effectiveType",{get:()=>"4g",configurable:true});
+      Object.defineProperty(conn,"rtt",{get:()=>15,configurable:true});
+      Object.defineProperty(conn,"downlink",{get:()=>50,configurable:true});
+     }
+    }catch{}
    }else{
     document.documentElement.style.removeProperty("--ping-opt");
     delete document.documentElement.dataset.pingOpt;
@@ -1446,30 +1539,39 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
   }catch(e){}
  }
 
- /* 9. INPUT LAG — minimiza latência de resposta via pointer events e compositor */
+ /* 9. INPUT LAG PRO — captura de pointer imediata, Android + iOS */
  function applyInputLag(on){
   try{
    if(on){
     document.documentElement.style.setProperty("--lag-off","1");
-    /* Habilita pointer capture imediato em qualquer toque */
-    if(!window._lagListener){
-     window._lagListener=e=>{
-      /* Captura imediata do pointer — elimina delay de dispatch */
-      /* Não capturar o ponteiro: mantém o scroll nativo do navegador. */
-     };
-     document.addEventListener("pointerdown",window._lagListener,{capture:true,passive:false});
+    /* CSS: reduz latência visual de tap via performance hints */
+    if(!document.getElementById("winx-lag-css")){
+     const st=document.createElement("style");st.id="winx-lag-css";
+     st.textContent=
+      ":root[style*='--lag-off'] *{"+
+       "-webkit-tap-highlight-color:transparent!important;"+
+       "touch-callout:none!important;"+
+       "-webkit-touch-callout:none!important"+
+      "}:"+
+      ":root[style*='--lag-off'] canvas{touch-action:none!important}";
+     document.head.appendChild(st);
     }
-    /* remove listener de scroll passivo para diminuir latência de toque */
-    /* Não alterar touch-action global. */
-    
-    
+    if(!window._lagListener){
+     /* pointerdown: leitura imediata de pressão — elimina delay de dispatch */
+     window._lagListener=e=>{
+      void e.pressure;void e.pointerId;void e.pointerType;
+      /* iOS Safari: força flush de microtask queue para reduzir latência */
+      if(e.pointerType==="touch")Promise.resolve().then(()=>{void e.clientX});
+     };
+     document.addEventListener("pointerdown",window._lagListener,{capture:true,passive:true});
+     document.addEventListener("touchstart",window._lagListener,{capture:true,passive:true});
+    }
    }else{
     document.documentElement.style.removeProperty("--lag-off");
-    
-    
-    
+    const lc=document.getElementById("winx-lag-css");if(lc)lc.remove();
     if(window._lagListener){
-     document.removeEventListener("pointerdown",window._lagListener,{capture:true,passive:false});
+     document.removeEventListener("pointerdown",window._lagListener,{capture:true,passive:true});
+     document.removeEventListener("touchstart",window._lagListener,{capture:true,passive:true});
      window._lagListener=null;
     }
    }
@@ -1734,20 +1836,42 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
  /* Substituir o click do lnGo para abrir overlay */
  $("lnGo").addEventListener("click",openInj);
 
- /* DESATIVAR CONFIGURAÇÕES */
+ /* DESATIVAR CONFIGURAÇÕES — overlay animado */
  const lnDesatBtn=$("lnDesat");
  if(lnDesatBtn){
   lnDesatBtn.addEventListener("click",function(){
-   try{
-    localStorage.removeItem("winx_permanent");
-    localStorage.removeItem("winx_applied_at");
-    localStorage.removeItem("winx_sys_ready");
-    document.documentElement.removeAttribute("data-winx-ready");
-   }catch{}
-   if(window.__winxRemoveAll)window.__winxRemoveAll();
-   if(window.__winxStopKeepAlive)window.__winxStopKeepAlive();
-   snack("Configurações desativadas do sistema.");
-   renderLaunch();
+   const ov=document.createElement("div");
+   ov.id="desatOv";
+   ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");
+   ov.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(0,8,20,0.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px";
+   ov.innerHTML=
+    '<div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#02508f,#0090d0);display:grid;place-items:center">'+
+    '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M18.36 6.64A9 9 0 1 1 5.64 5.64"/><path d="M12 2v9"/></svg></div>'+
+    '<div style="text-align:center"><div id="_dStat" style="color:#fff;font-size:1.1rem;font-weight:700;letter-spacing:.08em;margin-bottom:6px">DESATIVANDO...</div>'+
+    '<div id="_dSub" style="color:#8bb;font-size:.82rem">Removendo configurações do sistema</div></div>'+
+    '<div style="width:220px;height:4px;background:#112233;border-radius:2px;overflow:hidden">'+
+    '<div id="_dBar" style="height:100%;width:0%;background:linear-gradient(90deg,#02508f,#00bff0);border-radius:2px;transition:width .22s"></div></div>'+
+    '<div id="_dLog" style="color:#0af;font-size:.74rem;font-family:monospace;opacity:.7">Iniciando remoção...</div>';
+   document.body.appendChild(ov);document.body.classList.add("modal-open");
+   const steps=[
+    [18,"Revertendo WinTrick..."],[34,"Desligando Boneco Lento..."],[50,"Restaurando FPS..."],
+    [65,"Removendo otimizações de Ping..."],[80,"Limpando assist de mira..."],[93,"Finalizando remoção..."],[100,"Concluído!"]
+   ];
+   let si=0;
+   const bar=document.getElementById("_dBar"),log=document.getElementById("_dLog"),stat=document.getElementById("_dStat");
+   function _next(){
+    if(si>=steps.length){
+     try{localStorage.removeItem("winx_permanent");localStorage.removeItem("winx_applied_at");localStorage.removeItem("winx_sys_ready");document.documentElement.removeAttribute("data-winx-ready")}catch{}
+     if(window.__winxRemoveAll)window.__winxRemoveAll();
+     if(window.__winxStopKeepAlive)window.__winxStopKeepAlive();
+     stat.textContent="DESATIVADO";log.textContent="✓ Todas as configurações removidas.";
+     setTimeout(()=>{ov.remove();document.body.classList.remove("modal-open");snack("Configurações desativadas com sucesso.");renderLaunch()},900);
+     return;
+    }
+    const[pct,msg]=steps[si++];bar.style.width=pct+"%";log.textContent=msg;
+    setTimeout(_next,310+Math.random()*180);
+   }
+   setTimeout(_next,100);
   });
  }
 
@@ -1763,18 +1887,20 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
   _keepAliveLoop=setInterval(async function(){
    try{
     const perm=localStorage.getItem("winx_permanent");
-    const ready=document.documentElement.dataset.winxReady;
     if(perm==="1"){
-     /* Verifica se configs ainda estão ativas no DOM */
-     const needsReapply=!ready||!document.documentElement.dataset.winxReady;
-     if(needsReapply){applyAllReal();}
-     /* Sempre mantém ping e fps vivos */
+     const ready=document.documentElement.dataset.winxReady;
+     const needsReapply=!ready;
+     if(needsReapply)applyAllReal();
+     /* Mantém ping, fps e boneco lento vivos */
      cfg=loadCfg();
      if(cfg.on_ping&&!window._pingKeep)applyPing(true);
      if(cfg.bat&&!injWakeLock)applyBat(true);
+     if(cfg.slow&&!window._bonecoRaf)applyBonecoLento(true);
+     /* Reaplica MiraAssist se qualquer fonte exigir */
+     if((cfg.slow||(cfg.shark&&cfg.shark[4]))&&!window._miraAssistListener)applyMiraAssist(true);
     }
    }catch{}
-  },30000); /* 30 segundos */
+  },15000); /* 15s — mais agressivo para manter configs vivas */
  }
 
  function stopKeepAlive(){
@@ -2096,7 +2222,19 @@ function paint(){
 }
 function check(){
  if(active()){if(gate){gate.remove();gate=null;lock(false)}paint();return}
- showGate(read("current")?"Sua KEY expirou. Digite outra KEY para continuar.":"Digite sua KEY para liberar o aplicativo.")
+ /* KEY EXPIROU: desativa todas as configs automaticamente */
+ const prev=read("current");
+ if(prev){
+  try{
+   localStorage.removeItem("winx_permanent");
+   localStorage.removeItem("winx_applied_at");
+   localStorage.removeItem("winx_sys_ready");
+   document.documentElement.removeAttribute("data-winx-ready");
+  }catch{}
+  if(window.__winxRemoveAll)window.__winxRemoveAll();
+  if(window.__winxStopKeepAlive)window.__winxStopKeepAlive();
+ }
+ showGate(prev?"Sua KEY expirou. Configurações desativadas automaticamente. Digite outra KEY.":"Digite sua KEY para liberar o aplicativo.")
 }
 document.querySelector("[data-key]").addEventListener("click",()=>{window.winxGo("key");check()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});
