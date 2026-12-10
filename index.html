@@ -687,6 +687,20 @@ body{transform:none!important;perspective:none!important;will-change:auto!import
   <div class="big">
    <div class="card-head"><span class="card-ico ico"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><circle cx="12" cy="12" r="3.500"/><path d="M12 6v3M12 15v3M6 12h3M15 12h3"/></svg></span><div><h2>Melhorar Precisão</h2><p>Grátis · preferências locais</p></div></div>
    <div class="inner"><p class="eyebrow">COMO FUNCIONA</p><p class="lead">Precisão é resultado de repetição. Quando você treina sempre com a mesma sensibilidade e o mesmo HUD, a mão memoriza a distância de cada movimento e a mira passa a chegar na cabeça com mais naturalidade.</p><p class="lead">Comece no campo de treino do jogo acompanhando alvos em movimento e depois pratique a subida de capa em diferentes distâncias. Priorize o acerto antes da velocidade. Sessões curtas e frequentes costumam render mais do que muitas horas seguidas, e as pausas evitam o cansaço das mãos.</p><p class="note">A chave registra o seu modo de treino neste app. Ela não altera a mira dentro do jogo.</p></div>
+   <div class="inner" id="aimCalibrator" style="margin-top:14px">
+    <p class="eyebrow">NOVO • CALIBRAÇÃO DE PUXADA</p>
+    <h3 style="margin:4px 0 8px">Ajuste para não passar do alvo</h3>
+    <p class="lead">Escolha a distância que está treinando e registre o resultado no campo de treino. O WinX sugere um ajuste manual para testar no próprio Free Fire.</p>
+    <div class="ag-options" role="group" aria-label="Distância do alvo">
+     <button type="button" data-distance="perto">Perto</button><button type="button" data-distance="medio">Média</button><button type="button" data-distance="longe">Longa</button>
+    </div>
+    <p class="hint" id="distanceHint">Distância selecionada: média.</p>
+    <div class="ag-options" role="group" aria-label="Resultado da puxada" style="margin-top:10px">
+     <button type="button" data-result="passou">Passou da cabeça</button><button type="button" data-result="curta">Ficou abaixo</button><button type="button" data-result="certa">Acertou</button>
+    </div>
+    <p class="note" id="calibrationAdvice" aria-live="polite">Selecione a distância e registre o resultado para receber uma orientação.</p>
+    <small class="ag-note">Ajustes são manuais e graduais. Não existe configuração que garanta que a mira nunca ultrapasse a cabeça em todas as distâncias.</small>
+   </div>
    
    <hr class="div">
    <div class="status-row"><div><span class="state-pill" id="precPill"><i></i><b id="precState">INATIVO</b></span><p class="hint" id="precHint">Toque para ligar</p></div><button id="precSwitch" class="switch" type="button" role="switch" aria-checked="false" aria-label="Melhorar Precisão"><span class="knob"></span></button></div>
@@ -966,6 +980,26 @@ function renderAimGuide(){
 document.querySelectorAll("[data-aim]").forEach(b=>b.addEventListener("click",()=>{cfg.aimProfile=b.dataset.aim;saveCfg();renderAimGuide();snack("Guia de puxada salvo no perfil" )}));
 
 document.querySelectorAll("[data-boneco]").forEach(i=>i.src=BONECO);
+/* Calibrador manual de puxada: preferências salvas no perfil local */
+(function(){
+ const labels={perto:"perto",medio:"média",longe:"longa"};
+ const hint=$("distanceHint"),advice=$("calibrationAdvice");
+ function render(){
+  const d=cfg.trainingDistance||"medio",r=cfg.trainingResult||"";
+  document.querySelectorAll("[data-distance]").forEach(b=>b.classList.toggle("selected",b.dataset.distance===d));
+  document.querySelectorAll("[data-result]").forEach(b=>b.classList.toggle("selected",b.dataset.result===r));
+  if(hint)hint.textContent="Distância selecionada: "+labels[d]+".";
+  const messages={
+   passou:"A puxada passou da cabeça. Reduza a sensibilidade Geral no jogo em um passo pequeno (2 a 4 pontos), mantenha o HUD igual e teste novamente.",
+   curta:"A puxada ficou abaixo. Aumente a sensibilidade Geral no jogo em um passo pequeno (2 a 4 pontos) e repita o teste sem mudar outras opções.",
+   certa:"Boa! Mantenha a configuração e repita algumas tentativas. Evite alterar várias opções ao mesmo tempo."
+  };
+  if(advice)advice.textContent=messages[r]||"Selecione a distância e registre o resultado para receber uma orientação.";
+ }
+ document.querySelectorAll("[data-distance]").forEach(b=>b.addEventListener("click",()=>{cfg.trainingDistance=b.dataset.distance;saveCfg();render()}));
+ document.querySelectorAll("[data-result]").forEach(b=>b.addEventListener("click",()=>{cfg.trainingResult=b.dataset.result;saveCfg();render()}));
+ render();
+})();
 
 /* ---------- util ---------- */
 let snackT=0;
