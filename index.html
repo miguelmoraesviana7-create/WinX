@@ -577,6 +577,12 @@ body{transform:none!important;perspective:none!important;will-change:auto!import
 
 
 
+
+<style>
+.device-profile{margin:18px 0 24px;padding:16px;border:1px solid #a8dcf6;border-radius:22px;background:linear-gradient(145deg,#fff 0%,#f0faff 100%);box-shadow:0 10px 26px #0b5c8d12;color:#173b52}
+.dp-top{display:flex;align-items:center;gap:10px}.dp-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#dff4ff;color:#1689c5;font-size:21px}.dp-top div{display:flex;flex:1;flex-direction:column;gap:2px}.dp-top small{font-size:9px;letter-spacing:.16em;color:#4a9bc6;font-weight:800}.dp-top strong{font-size:15px}.dp-live{font-size:8px;font-weight:900;letter-spacing:.08em;color:#168c69;background:#e2f8ef;border-radius:99px;padding:6px 8px}.device-profile>p{font-size:11px;line-height:1.5;color:#567386;margin:12px 0}.dp-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}.dp-stats>div{padding:9px 8px;border-radius:12px;background:#fff;border:1px solid #e0f0f8;min-width:0}.dp-stats small,.dp-stats b{display:block}.dp-stats small{font-size:8px;letter-spacing:.08em;color:#7b9bad}.dp-stats b{font-size:11px;color:#174a68;margin-top:4px;overflow-wrap:anywhere}.dp-foot{font-size:9px;line-height:1.45;color:#7190a1;margin-top:10px}.aim-guide{margin:16px 0;padding:14px;border:1px solid #b7e2f8;border-radius:17px;background:#f4fbff}.ag-head{display:flex;flex-direction:column;gap:4px}.ag-head b{font-size:13px;color:#174a68}.ag-head small,.ag-note{font-size:10px;color:#6c899a}.ag-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.ag-options button{border:1px solid #b6dff3;border-radius:11px;padding:10px 4px;background:#fff;color:#27617f;font-size:10px;font-weight:800}.ag-options button.selected{background:#dff4ff;border-color:#42a9df;color:#0878b5;box-shadow:inset 0 0 0 1px #42a9df}.aim-guide p{font-size:11px;line-height:1.5;color:#315e77;margin:7px 0}.ag-note{display:block;line-height:1.45}
+</style>
+
 </head>
 <body>
 
@@ -587,6 +593,12 @@ body{transform:none!important;perspective:none!important;will-change:auto!import
 
  <section id="home" class="page active">
   <div class="fx-hero"><img class="hero-x" alt="" id="heroX"><p class="eyebrow">WINX APRESENTA</p><h1>O APLICATIVO <span>PERFEITO.</span></h1><p>Escolha uma ferramenta para configurar.</p><div class="chips"><span><b id="homeCount">9</b> ferramentas</span><span>Grátis</span></div></div>
+  <section class="device-profile" aria-label="Perfil inteligente do dispositivo">
+   <div class="dp-top"><span class="dp-icon">✦</span><div><small>WINX SMART ENGINE</small><strong>Perfil inteligente</strong></div><span class="dp-live">● ADAPTATIVO</span></div>
+   <p id="deviceSummary">Analisando as características desta tela…</p>
+   <div class="dp-stats"><div><small>DISPOSITIVO</small><b id="deviceClass">Detectando</b></div><div><small>TELA</small><b id="deviceResolution">—</b></div><div><small>ESCALA</small><b id="deviceScale">—</b></div></div>
+   <div class="dp-foot" id="deviceAdvice">O perfil ajusta as recomendações à tela; não altera configurações nativas do Android.</div>
+  </section>
   <h2 class="sec-title">Ferramentas</h2>
    <div class="menu">
    <button class="panel menu-card" type="button" data-open="bat"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2.5"/><path d="M7 10.5h3v3H7z" fill="currentColor"/></svg></span><span class="menu-copy"><strong>Manter Tela Ativa</strong><small>Dicas de bateria durante a gameplay.</small></span><span class="arr"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></button>
@@ -823,9 +835,9 @@ body{transform:none!important;perspective:none!important;will-change:auto!import
    <div class="inner">
     <p class="eyebrow">COMO FUNCIONA</p>
     <p class="lead">O Boneco Lento salva um perfil de treino e reduz animações do próprio WinX. Não altera a velocidade dos adversários nem a mira dentro do Free Fire.</p>
-     <div class="feat"><span class="circ"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>Adversários mais lentos na tela</b><span>O pipeline de composição é saturado no máximo para atrasar os frames dos bonecos inimigos — efeito em todos os modos.</span></div></div>
+     <div class="feat"><span class="circ"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>Perfil de treino de movimentação</b><span>Salva sua preferência e oferece orientações para acompanhar movimentos. O HTML não reduz a velocidade dos adversários no Free Fire.</span></div></div>
      <div class="feat"><span class="circ"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><div><b>Guia de mira para treino</b><span>Use o perfil como referência para treinar o movimento de puxada; a mira do jogo não é controlada pelo WinX.</span></div></div>
-     <div class="feat"><span class="circ"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/></svg></span><div><b>Máxima saturação de compositor</b><span>rAF rodando no limite do sistema para garantir o maior efeito possível nos adversários.</span></div></div>
+     <div class="feat"><span class="circ"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/></svg></span><div><b>Interface leve e estável</b><span>Reduz efeitos decorativos do próprio WinX para manter a navegação mais simples e fluida.</span></div></div>
 </div>
    <hr class="div">
    <div class="status-row"><span class="state-pill" id="slowPill"><i></i><b id="slowState">INATIVO</b></span><button id="slowSwitch" class="switch" type="button" role="switch" aria-checked="false" aria-label="Boneco Lento"><span class="knob"></span></button></div>
@@ -841,6 +853,12 @@ body{transform:none!important;perspective:none!important;will-change:auto!import
    <h3 class="big-title"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5"/></svg>Mira &amp; Sensibilidade</h3>
    <p class="big-sub">Selecione os tópicos do seu perfil WinTrick.</p>
    <div id="sharkOptions"></div>
+   <div class="aim-guide">
+    <div class="ag-head"><b>Guia de puxada para capa</b><small>Escolha o comportamento de treino</small></div>
+    <div class="ag-options"><button type="button" data-aim="short">Puxada curta</button><button type="button" data-aim="balanced">Equilibrada</button><button type="button" data-aim="soft">Suave</button></div>
+    <p id="aimGuideText">Puxada curta: comece com um movimento pequeno e controlado; ajuste a sensibilidade no próprio jogo para não ultrapassar a cabeça.</p>
+    <small class="ag-note">É uma referência de treino salva no WinX. Não move a mira nem o dedo dentro do Free Fire.</small>
+   </div>
    <button class="apply" id="applyShark" type="button">Aplicar configurações</button>
    <div class="msg" id="sharkMsg" hidden></div>
    <div class="msg warn">Ative as opções e aplique pelo menu Perfil. O WinX salva suas preferências e ativa apenas os recursos locais compatíveis.</div>
@@ -901,12 +919,29 @@ const USERS="sharkTrickUsers",SESS="sharkTrickSession";
 const loadUsers=()=>{try{const u=JSON.parse(localStorage.getItem(USERS)||"{}");return u&&typeof u==="object"?u:{}}catch{return {}}};
 let session=null;try{const s0=localStorage.getItem(SESS);if(s0&&loadUsers()[s0])session=s0}catch{}
 const cfgKey=()=>"sharkTrickConfig"+(session?":"+session:"");
-const base={slow:false,shark:[false,false,false,false,false],touch:0,hzOn:"",fpsOn:"",bat:false,sensi:null,estilo:1,on_lag:false,on_gpu:false,on_ping:false,on_prec:false};
+const base={slow:false,shark:[false,false,false,false,false],touch:0,hzOn:"",fpsOn:"",bat:false,sensi:null,estilo:1,aimProfile:"short",on_lag:false,on_gpu:false,on_ping:false,on_prec:false};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function loadCfg(){try{const v=JSON.parse(localStorage.getItem(cfgKey())||"{}");const c={...clone(base),...v};c.shark=Array.isArray(v.shark)&&v.shark.length>=4?[...v.shark.map(Boolean)].slice(0,5).concat(Array(Math.max(0,5-v.shark.length)).fill(false)):[false,false,false,false,false];return c}catch{return clone(base)}}
 let cfg=loadCfg(),draft={hz:cfg.hzOn},page="home",pendingPage=null;
 const saveCfg=()=>{try{localStorage.setItem(cfgKey(),JSON.stringify(cfg))}catch{}};
 const reload=()=>{cfg=loadCfg();draft={hz:cfg.hzOn}};
+function detectDeviceProfile(){
+ const w=Math.max(1,window.innerWidth||document.documentElement.clientWidth||360),h=Math.max(1,window.innerHeight||0),dpr=window.devicePixelRatio||1;
+ const ua=navigator.userAgent||"",platform=/Android/i.test(ua)?"Android":/iPhone|iPad|iPod/i.test(ua)?"iOS":/Windows/i.test(ua)?"Windows":/Mac/i.test(ua)?"macOS":"Outro sistema";
+ const kind=w<380?"Tela compacta":w<440?"Tela padrão":"Tela ampla";
+ const cls=platform+" • "+kind;
+ const resolution=w+" × "+(h||"—");
+ $("deviceClass").textContent=cls;$("deviceResolution").textContent=resolution;$("deviceScale").textContent=dpr.toFixed(2)+"×";
+ $("deviceSummary").textContent="WinX reconheceu "+platform.toLowerCase()+" com "+kind.toLowerCase()+". As recomendações serão organizadas para esta área de tela.";
+ $("deviceAdvice").textContent=w<380?"Use controles e textos compactos; evite aumentar demais o botão de disparo.":w<440?"Use uma puxada controlada e ajuste os controles gradualmente no jogo.":"Aproveite a área maior sem exagerar no tamanho do botão de disparo.";
+}
+function renderAimGuide(){
+ const labels={short:"Puxada curta: faça um movimento pequeno e controlado. Se a mira passar da cabeça, reduza um pouco a sensibilidade geral no jogo.",balanced:"Equilibrada: suba o dedo de forma contínua e moderada. Ajuste aos poucos conforme a distância do alvo.",soft:"Suave: use um arrasto mais leve e gradual. É uma boa referência para telas muito sensíveis ou dedos que passam do ponto."};
+ document.querySelectorAll("[data-aim]").forEach(b=>b.classList.toggle("selected",b.dataset.aim===(cfg.aimProfile||"short")));
+ const out=$("aimGuideText");if(out)out.textContent=labels[cfg.aimProfile||"short"]||labels.short;
+}
+document.querySelectorAll("[data-aim]").forEach(b=>b.addEventListener("click",()=>{cfg.aimProfile=b.dataset.aim;saveCfg();renderAimGuide();snack("Guia de puxada salvo no perfil" )}));
+detectDeviceProfile();window.addEventListener("resize",detectDeviceProfile,{passive:true});
 document.querySelectorAll("[data-boneco]").forEach(i=>i.src=BONECO);
 
 /* ---------- util ---------- */
@@ -968,6 +1003,7 @@ const OPTS=[
 ];
 function renderShark(){
  $("sharkOptions").innerHTML=OPTS.map((o,i)=>'<div class="opt"><span class="ico"><svg viewBox="0 0 24 24">'+o.ico+'</svg></span><div class="ot"><b>'+o.name+'</b><small>'+o.desc+'</small></div><button class="switch" type="button" data-i="'+i+'" role="switch" aria-checked="'+cfg.shark[i]+'" aria-label="'+o.name+'"><span class="knob"></span></button></div>').join("");
+ renderAimGuide();
 }
 $("sharkOptions").addEventListener("click",e=>{
  const btn=e.target.closest(".switch");if(!btn||btn.classList.contains("busy"))return;
@@ -983,7 +1019,7 @@ $("applyShark").addEventListener("click",()=>{
  const activeMsgs=OPTS.filter((o,i)=>cfg.shark[i]).map(o=>o.msg);
  box.innerHTML="✓ <b>"+names.length+" função(ões) ativa(s):</b> "+names.join(", ")+".<br><br>"+activeMsgs.join("<br>");
  saveCfg();
- /* aplica configs reais imediatamente ao clicar em Aplicar */
+ /* aplica as preferências locais compatíveis ao clicar em Aplicar */
  if(window.__winxApplyAll)window.__winxApplyAll();
  snack("Perfil WinTrick salvo no WinX!");buzz(30);
 });
@@ -1034,7 +1070,7 @@ $("batSwitch").addEventListener("click",()=>{
 
 
 /* ---------- GPU / Ping / Precisão ---------- */
-const EXTRA={"gpu": "Resfriar GPU", "ping": "Melhorar o Ping", "prec": "Melhorar Precisão", "lag": "Input Lag"};
+const EXTRA={"gpu": "Reduzir Efeitos Visuais", "ping": "Melhorar o Ping", "prec": "Melhorar Precisão", "lag": "Input Lag"};
 const isOn=k=>!!cfg["on_"+k];
 function renderExtra(k){
  const on=isOn(k),sw=$(k+"Switch");
@@ -1076,7 +1112,7 @@ function renderLaunch(){
 }
 $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;lnSel=b.dataset.g;try{localStorage.setItem("winx_launch_game",lnSel)}catch{}renderLaunch()});
 
-/* ===== LÓGICA DE INJEÇÃO REAL v5 ===== */
+/* ===== APLICAÇÃO DE PERFIL LOCAL DO WINX ===== */
 (function(){
 
  /* ---- Endereços de memória simulados para o log ---- */
@@ -1088,7 +1124,7 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
  let injApplied=false; /* true enquanto o jogo deve estar com configs */
  let injVisCheck=null;
 
- /* ---- Funções reais aplicadas ao sistema ---- */
+ /* ---- Recursos locais do WebView; Android e Free Fire exigem integração nativa ---- */
 
  /* 1. MANTER TELA ATIVA — usa a API Wake Lock quando o navegador permitir */
  async function applyBat(on){
@@ -1133,6 +1169,7 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
   applyInputLag(!!a[3]);
   applyMiraAssist(!!a[4]);
   applyPrec(!!a[2]);
+  root.dataset.winxAimGuide=cfg.aimProfile||"short";
  }
 
  /* Assist de mira: somente registra a preferência de treino no perfil.
@@ -1169,7 +1206,7 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
   else{delete root.dataset.winxHzProfile;root.style.removeProperty("--hz-target")}
  }
 
- /* 6. RESFRIAR GPU — reduz carga de rendering para baixar temperatura */
+ /* 6. REDUZIR EFEITOS VISUAIS — afeta apenas a interface do WinX */
  function applyGpu(on){
   try{
    if(on){
@@ -1244,7 +1281,7 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
  }
 
 
- /* ---- Aplica todas as funções ativas no sistema ---- */
+ /* ---- Aplica todas as preferências locais compatíveis ---- */
  async function applyAllReal(){
   /* Sempre relê cfg do localStorage para pegar estado mais recente */
   cfg=loadCfg();
@@ -1262,9 +1299,10 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
   applyGpu(!!cfg.on_gpu);
   await applyPing(!!cfg.on_ping);
   applyPrec(!!cfg.on_prec);
-  /* marca sistema como configurado e pronto */
+  /* marca o perfil local do WinX como aplicado */
   try{localStorage.setItem('winx_profile_applied','1')}catch{}
   document.documentElement.dataset.winxReady="1";
+  document.documentElement.dataset.winxAimGuide=cfg.aimProfile||"short";
   /* atualiza lnNote e botão desativar se a tela de launch estiver visível */
   try{if(typeof renderLaunch==="function"&&page==="launch")renderLaunch()}catch{}
  }
