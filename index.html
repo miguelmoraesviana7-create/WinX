@@ -615,7 +615,7 @@ body{transform:none!important;perspective:none!important;will-change:auto!import
   <div class="fx-hero"><img class="hero-x" alt="" id="heroX"><p class="eyebrow">WINX APRESENTA</p><h1>O APLICATIVO <span>PERFEITO.</span></h1><p>Escolha uma ferramenta para configurar.</p><div class="chips"><span><b id="homeCount">9</b> ferramentas</span><span>Grátis</span></div></div>
   <h2 class="sec-title">Ferramentas</h2>
    <div class="menu">
-   <button class="panel menu-card" type="button" data-open="bat"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2.5"/><path d="M7 10.5h3v3H7z" fill="currentColor"/></svg></span><span class="menu-copy"><strong>Manter Tela Ativa</strong><small>Dicas de bateria durante a gameplay.</small></span><span class="arr"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></button>
+   <button class="panel menu-card" type="button" data-open="bat"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2.5"/><path d="M7 10.5h3v3H7z" fill="currentColor"/></svg></span><span class="menu-copy"><strong>Perfil de Bateria</strong><small>Dicas de bateria durante a gameplay.</small></span><span class="arr"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></button>
    <button class="panel menu-card" type="button" data-open="slow"><span class="ico"><img data-boneco alt=""></span><span class="menu-copy"><strong>Boneco Lento</strong><small>Preferência de movimentação e controle.</small></span><span class="arr"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></button>
    
     <button class="panel menu-card" type="button" data-open="shark"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><span class="menu-copy"><strong>WinTrick</strong><small>Guia de treino, sensibilidade e puxada curta.</small></span><span class="arr"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></button>
@@ -648,10 +648,10 @@ body{transform:none!important;perspective:none!important;will-change:auto!import
   <button class="back-link" type="button" data-home>‹ Voltar ao início</button>
   <div class="tool-head"><p class="eyebrow">WINX • FERRAMENTAS</p><h1>Otimizar <span>Bateria</span></h1><p>Economia de bateria durante as partidas.</p></div>
   <div class="big">
-   <div class="card-head"><span class="card-ico ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2.5"/><path d="M7 10.5h3v3H7z" fill="currentColor"/></svg></span><div><h2>Manter Tela Ativa</h2><p>Grátis · preferências locais</p></div></div>
+   <div class="card-head"><span class="card-ico ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2.5"/><path d="M7 10.5h3v3H7z" fill="currentColor"/></svg></span><div><h2>Perfil de Bateria</h2><p>Grátis · preferências locais</p></div></div>
    <div class="inner bat-text"><p class="lead">Guarda sua preferência de economia neste app. Para a bateria durar mais, ative a Economia de energia do aparelho, feche os apps que não usa e reduza o brilho.</p></div>
    <hr class="div">
-   <div class="status-row"><div><span class="state-pill" id="batPill"><i></i><b id="batState">INATIVO</b></span><p class="hint" id="batHint">Toque para ligar</p></div><button id="batSwitch" class="switch" type="button" role="switch" aria-checked="false" aria-label="Manter Tela Ativa"><span class="knob"></span></button></div>
+   <div class="status-row"><div><span class="state-pill" id="batPill"><i></i><b id="batState">INATIVO</b></span><p class="hint" id="batHint">Toque para ligar</p></div><button id="batSwitch" class="switch" type="button" role="switch" aria-checked="false" aria-label="Perfil de Bateria"><span class="knob"></span></button></div>
   </div>
  </section>
 
@@ -819,8 +819,8 @@ body{transform:none!important;perspective:none!important;will-change:auto!import
      </div>
      <div class="inj-track"><div class="inj-fill" id="injFill"></div></div>
     </div>
-    <div class="inj-log" id="injLog">Preparando aplicação do perfil...</div>
-    <p class="inj-status" id="injStatus">ATIVANDO FUNÇÕES...</p>
+    <div class="inj-log" id="injLog">Preparando aplicação do perfil local...</div>
+    <p class="inj-status" id="injStatus">APLICANDO PERFIL LOCAL...</p>
    </div>
    <!-- fase 2: sucesso -->
    <div class="inj-done" id="injDone">
@@ -881,7 +881,7 @@ body{transform:none!important;perspective:none!important;will-change:auto!import
    <div class="card-head"><span class="card-ico"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h2>Não relogar</h2><p>Estabilidade e proteção das preferências</p></div></div>
    <div class="inner session-note">
     <p class="eyebrow">COMO FUNCIONA</p>
-    <p class="lead"><strong>Ative para guardar suas configurações.</strong> O WinX cria uma cópia local das preferências e atualiza o salvamento quando o aplicativo vai para segundo plano. Isso ajuda a preservar seu perfil, mas não consegue impedir todos os encerramentos do Android nem garantir a retomada de uma partida.</p>
+    <p class="lead"><strong>Ative para guardar suas configurações.</strong> O WinX cria uma cópia local das preferências e atualiza o salvamento quando o aplicativo vai para segundo plano. Isso ajuda a preservar seu perfil, mas não consegue impedir encerramentos do Android/iOS, bloquear o gerenciamento de memória do sistema ou garantir a retomada de uma partida.</p>
     <div class="feat"><span class="circ"><svg viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7.5"/><path d="M12 3 19 6v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6z"/></svg></span><div><b>Backup automático do WinX</b><span>Salva localmente as preferências e a última configuração aplicada.</span></div></div>
     <div class="feat"><span class="circ"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></span><div><b>Menos encerramentos em segundo plano</b><span>Veja recomendações para bateria, memória e temperatura do aparelho.</span></div></div>
     <div class="feat"><span class="circ"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 16 0"/><path d="m12 12 4-4"/><path d="M5 19h14"/></svg></span><div><b>Orientações para estabilidade</b><span>Ajuda a preparar o aparelho antes de abrir o Free Fire ou Free Fire MAX.</span></div></div>
@@ -1147,8 +1147,8 @@ $("batSwitch").addEventListener("click",()=>{
  const sw=$("batSwitch"),next=!cfg.bat;if(sw.classList.contains("busy"))return;
  $("batHint").textContent=next?"Ativando…":"Desativando…";
  slideSwitch(sw,next,()=>{cfg.bat=next;saveCfg();renderBat();
-  if(next){showOk("Manter Tela Ativa ativada","FUNÇÃO ATIVADA");$("okExtra").textContent="O WinX solicitará manter a tela ligada enquanto estiver aberto. Isso pode consumir mais bateria.";return}
-  snack("Manter Tela Ativa desativado")})
+  if(next){showOk("Perfil de Bateria ativada","FUNÇÃO ATIVADA");$("okExtra").textContent="Perfil local ativado: reduz efeitos decorativos do WinX. Para economizar bateria no aparelho, use a Economia de energia do Android/iOS.";return}
+  snack("Perfil de Bateria desativado")})
 });
 
 
@@ -1167,7 +1167,7 @@ Object.keys(EXTRA).forEach(k=>{
   slideSwitch(sw,next,()=>{if(cfg!==owner){renderExtra(k);return}
    cfg["on_"+k]=next;saveCfg();renderExtra(k);
    if(!next){snack(EXTRA[k]+" desativado");return}
-   const EXTRA_MSG={gpu:"Animações decorativas do WinX reduzidas. Isso não controla a temperatura da GPU do aparelho.",ping:"Diagnóstico pontual de conexão ativado. O ping do Free Fire depende da rede e do servidor.",prec:"Resposta visual dos controles do WinX ajustada.",lag:"✓ Ajuste visual de toque aplicado no WinX."};
+   const EXTRA_MSG={gpu:"Animações decorativas do WinX reduzidas. Isso não controla a temperatura da GPU do aparelho.",ping:"Diagnóstico aproximado até um endpoint externo ativado. Não mede nem altera o ping do servidor do Free Fire.",prec:"Resposta visual dos controles do WinX ajustada.",lag:"✓ Ajuste visual de toque aplicado no WinX."};
    if(page===k){showOk(EXTRA[k]+" ativado","FUNÇÃO ATIVADA");$("okExtra").textContent=EXTRA_MSG[k]||"Configuração aplicada com sucesso."}});
  });
 });
@@ -1176,7 +1176,7 @@ const GAMES={ff:{n:"Free Fire",pkg:"com.dts.freefireth"},max:{n:"Free Fire MAX",
 let lnSel="ff";try{const g=localStorage.getItem("winx_launch_game");if(GAMES[g])lnSel=g}catch{}
 function renderLaunch(){
  document.querySelectorAll("#lnList .ln-game").forEach(b=>{const on=b.dataset.g===lnSel;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});
- $("lnGoTxt").textContent="APLICAR PERFIL PARA "+GAMES[lnSel].n.toUpperCase();
+ $("lnGoTxt").textContent="APLICAR PERFIL LOCAL PARA "+GAMES[lnSel].n.toUpperCase();
  const row=(a,v,on)=>'<div><span>'+a+'</span><b'+(on?' class="on"':'')+'>'+v+'</b></div>';
  const sh=(cfg.shark||[]).filter(Boolean).length;
  $("lnSum").innerHTML=row("Boneco Lento",cfg.slow?"ATIVO":"INATIVO",cfg.slow)
@@ -1184,8 +1184,8 @@ function renderLaunch(){
   +row("Preferência FPS",cfg.fpsOn||"Não definida",!!cfg.fpsOn)
   +row("Preferência Hz",cfg.hzOn||"Não definida",!!cfg.hzOn)
   +row("Input Lag",cfg.on_lag?"ATIVO":"INATIVO",!!cfg.on_lag)
-  +row("Manter Tela Ativa",cfg.bat?"ATIVO":"INATIVO",cfg.bat)+row("Resfriar GPU",cfg.on_gpu?"ATIVO":"INATIVO",!!cfg.on_gpu)+row("Melhorar Ping",cfg.on_ping?"ATIVO":"INATIVO",!!cfg.on_ping)+row("Melhorar Precisão",cfg.on_prec?"ATIVO":"INATIVO",!!cfg.on_prec);
- $("lnGoTxt").textContent="APLICAR PERFIL PARA "+GAMES[lnSel].n.toUpperCase();
+  +row("Perfil de Bateria",cfg.bat?"ATIVO":"INATIVO",cfg.bat)+row("Resfriar GPU",cfg.on_gpu?"ATIVO":"INATIVO",!!cfg.on_gpu)+row("Melhorar Ping",cfg.on_ping?"ATIVO":"INATIVO",!!cfg.on_ping)+row("Melhorar Precisão",cfg.on_prec?"ATIVO":"INATIVO",!!cfg.on_prec);
+ $("lnGoTxt").textContent="APLICAR PERFIL LOCAL PARA "+GAMES[lnSel].n.toUpperCase();
  const isPerm=!!localStorage.getItem("winx_permanent");
  $("lnNote").textContent=isPerm?"✓ Perfil salvo no WinX. Abra o "+GAMES[lnSel].n+" pelo ícone do jogo.":"Ative as funções e toque em APLICAR para salvar e aplicar os recursos locais compatíveis.";
  const desatBtn=$("lnDesat"),goBtn=$("lnGo");
@@ -1209,21 +1209,24 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
 
  /* ---- Recursos locais do WebView; Android e Free Fire exigem integração nativa ---- */
 
- /* 1. MANTER TELA ATIVA — usa a API Wake Lock quando o navegador permitir */
+ /* 1. PERFIL DE BATERIA — ajustes leves somente na interface do WinX.
+    Não altera limites de energia do Android/iOS nem mantém o jogo em segundo plano. */
  async function applyBat(on){
+  const root=document.documentElement;
+  const oldStyle=document.getElementById("winx-battery-profile");
   if(on){
-   try{
-    if("wakeLock" in navigator && document.visibilityState === "visible"){
-     if(injWakeLock)try{await injWakeLock.release()}catch{}
-     injWakeLock=await navigator.wakeLock.request("screen");
-     injWakeLock.addEventListener("release",()=>{injWakeLock=null},{once:true});
-    }
-   }catch(e){injWakeLock=null}
-   document.documentElement.style.setProperty("--bat-opt","1");
+   root.dataset.batteryProfile="1";
+   root.style.setProperty("--bat-opt","1");
+   if(!oldStyle){
+    const st=document.createElement("style");
+    st.id="winx-battery-profile";
+    st.textContent=".ac-shine,.acShine,.lb-dot{animation:none!important;transition:none!important}";
+    document.head.appendChild(st);
+   }
   }else{
-   try{if(injWakeLock)await injWakeLock.release()}catch{}
-   injWakeLock=null;
-   document.documentElement.style.removeProperty("--bat-opt");
+   delete root.dataset.batteryProfile;
+   root.style.removeProperty("--bat-opt");
+   oldStyle?.remove();
   }
  }
 
@@ -1293,13 +1296,13 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
  function applyGpu(on){
   try{
    if(on){
-    /* Desativa animações pesadas e força composição simplificada */
+    /* Reduz animações decorativas apenas dentro da página WinX. */
     document.documentElement.style.setProperty("--gpu-cool","1");
     const style=document.createElement("style");
     style.id="winx-gpu-cool";
     style.textContent="*{animation-play-state:var(--gpu-ani,running)!important;transition-duration:var(--gpu-tr,inherit)!important}";
     if(!document.getElementById("winx-gpu-cool"))document.head.appendChild(style);
-    /* Pausa animações não críticas para reduzir carga de GPU */
+    /* Pausa animações decorativas da interface WinX. Não controla a GPU do aparelho. */
     document.querySelectorAll(".ac-shine,.acShine,.lb-dot").forEach(el=>{
      el.style.animationPlayState="paused";
     });
@@ -1370,7 +1373,7 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
   const result={ok:[],failed:[]};
   const run=async(label,fn)=>{try{await fn();result.ok.push(label)}catch(err){result.failed.push(label);try{console.warn("WinX local feature failed:",label,err)}catch{}}};
   try{localStorage.setItem('winx_applied_at',String(Date.now()))}catch{result.failed.push("Salvar horário")}
-  await run("Tela ativa",()=>applyBat(!!cfg.bat));
+  await run("Perfil de bateria (interface WinX)",()=>applyBat(!!cfg.bat));
   await run("Boneco Lento (efeitos do WinX)",()=>applyBonecoLento(!!cfg.slow));
   await run("WinTrick (preferências locais)",()=>applyWinTrick(cfg.shark||[]));
   await run("Input Lag (interface WinX)",()=>applyInputLag(!!((cfg.shark||[])[3]||cfg.on_lag)));
@@ -1406,13 +1409,13 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
  /* ---- Etapas reais da aplicação do perfil local ---- */
  function buildLogs(){
   const logs=["Lendo o perfil WinX salvo...","Verificando recursos disponíveis neste navegador..."];
-  if(cfg.bat)logs.push("Solicitando manter a tela ativa (Wake Lock, se permitido)...");
+  if(cfg.bat)logs.push("Aplicando perfil leve de bateria à interface do WinX...");
   if(cfg.slow)logs.push("Ativando perfil de treino e animações leves no WinX...");
   if((cfg.shark||[]).some(Boolean))logs.push("Aplicando preferências WinTrick ao perfil local...");
   if(cfg.fpsOn)logs.push("Salvando preferência de desempenho de "+cfg.fpsOn+" FPS (não força FPS no jogo)...");
   if(cfg.hzOn)logs.push("Salvando preferência de tela de "+cfg.hzOn+" Hz (taxa definida pelo aparelho)...");
   if(cfg.on_gpu)logs.push("Reduzindo animações decorativas do WinX...");
-  if(cfg.on_ping)logs.push("Executando diagnóstico pontual de conexão...");
+  if(cfg.on_ping)logs.push("Medindo o tempo de resposta de um endpoint externo (não é o ping do jogo)...");
   if(cfg.on_prec)logs.push("Ajustando resposta visual dos controles WinX...");
   if(cfg.on_lag)logs.push("Aplicando ajustes de toque no próprio WinX...");
   logs.push("Salvando o resultado e verificando o perfil...");
@@ -1430,12 +1433,12 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
   $("injDone").classList.remove("show");
   $("injFill").style.width="0%";
   $("injPct").textContent="0%";
-  $("injLog").textContent="Preparando aplicação do perfil...";
-  $("injStatus").textContent="ATIVANDO FUNÇÕES...";
+  $("injLog").textContent="Preparando aplicação do perfil local...";
+  $("injStatus").textContent="APLICANDO PERFIL LOCAL...";
   /* Conta configs ativas */
   const sh=(cfg.shark||[]).filter(Boolean).length;
   const count=[cfg.bat,cfg.slow,sh>0,cfg.on_lag,cfg.fpsOn,cfg.hzOn,cfg.on_gpu,cfg.on_ping,cfg.on_prec].filter(Boolean).length;
-  $("injSub").textContent=(count>0?count+" configuração(ões) ativas detectadas — ":"Nenhuma opção ativa — ")+"preparando perfil local.";
+  $("injSub").textContent=(count>0?count+" configuração(ões) ativas detectadas — ":"Nenhuma opção ativa — ")+"preparando ajustes locais do WinX. Não há injeção no Free Fire.";
   $("injX").style.display="none";
   ov.classList.add("open");
   ov.setAttribute("aria-hidden","false");
@@ -1467,7 +1470,7 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
    $("injFill").style.width=pct+"%";
    $("injPct").textContent=pct+"%";
    $("injLog").textContent=dynLogs[step];
-   $("injStatus").textContent=pct<100?"ATIVANDO FUNÇÕES...":"PERFIL APLICADO";
+   $("injStatus").textContent=pct<100?"APLICANDO PERFIL LOCAL...":"PERFIL LOCAL SALVO";
    step++;
    if(step<steps){
     const jitter=msPerStep*(0.72+Math.random()*.56);
@@ -1480,7 +1483,7 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
      $("injLog").textContent="Não foi possível aplicar: "+applyResult.failed.join(", ");
      setTimeout(()=>{if(injRunning){showDone();$("injDoneSub").textContent="Perfil local aplicado parcialmente. Falhas: "+applyResult.failed.join(", ")+". Nenhuma alteração foi feita no Android ou no Free Fire."}},520);
     }else{
-     $("injStatus").textContent="PERFIL LOCAL APLICADO";
+     $("injStatus").textContent="PERFIL LOCAL SALVO";
      setTimeout(showDone,520);
     }
    }
@@ -1496,7 +1499,7 @@ $("lnList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
   /* Reativa apenas recursos locais compatíveis ao voltar ao WinX. */
   if(window.__winxStartKeepAlive)window.__winxStartKeepAlive();
   $("injPhase").style.display="none";
-  $("injDoneSub").textContent="✓ Preferências locais salvas no WinX. Os recursos disponíveis nesta página foram aplicados. Abra o "+g.n+" normalmente.";
+  $("injDoneSub").textContent="✓ Preferências locais salvas no WinX. Nenhuma função foi injetada no jogo ou no sistema. Abra o "+g.n+" normalmente.";
   /* Oculta botão de abrir — usuário abre o FF manualmente */
   const openBtn=$("injOpenBtn");
   if(openBtn){openBtn.style.display="none";}
